@@ -1,0 +1,47 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+(async()=>{
+  const {createWorkbench}=await import('./server.mjs');
+  const evidence=path.resolve(__dirname,'../evidence');
+  const dir=fs.mkdtempSync(path.join(evidence,'local-ai-browser-'));
+  const server=createWorkbench(path.join(dir,'data'));
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const base='http://127.0.0.1:'+server.address().port;
+  const browser=await chromium.launch({channel:'msedge',headless:true});
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/'))external.push(r.url());});
+  try{
+    await page.goto(base);
+    await page.getByRole('button',{name:'＋ 新增原稿',exact:true}).click();
+    const source='每次寄出通知前，先確認收件人與附件。若附件尚未核准，就先保存草稿，不要寄出。由負責人確認後，再按寄出。';
+    await page.locator('#original-text').fill(source);
+    await page.getByRole('button',{name:'保存原稿',exact:true}).click();
+    await page.locator('#purpose').fill('容易聽懂的短篇解說稿');
+    await page.locator('#instructions').fill('保留原文條件與順序；全文控制在150字內，不新增例子。');
+    const started=Date.now();
+    await page.getByRole('button',{name:'開始改稿',exact:true}).click();
+    await page.getByRole('button',{name:'查看並確認架構',exact:true}).waitFor({timeout:180000});
+    const afterPlan=await (await fetch(base+'/api/state')).json();
+    assert.equal(afterPlan.documents[0].candidates.length,0);
+    await page.screenshot({path:path.join(dir,'plan-ready.png'),fullPage:true});
+    await page.getByRole('button',{name:'查看並確認架構',exact:true}).click();
+    const plan=await page.locator('.plan-reading').textContent();assert.ok(plan.length>10);
+    await page.screenshot({path:path.join(dir,'plan-confirmation.png'),fullPage:true});
+    await page.getByRole('button',{name:'確認架構，生成全文',exact:true}).click();
+    await page.getByRole('button',{name:'採用此版本',exact:true}).waitFor({timeout:180000});
+    const state=await (await fetch(base+'/api/state')).json(),doc=state.documents[0];
+    assert.equal(doc.original,source);assert.equal(doc.currentId,doc.sourceVersion);assert.equal(doc.candidates.length,1);assert.equal(doc.candidates[0].status,'pending');
+    assert.equal(await page.locator('.reader-body .reading').textContent(),doc.candidates[0].text);
+    assert.equal(await page.locator('.diff-add').count(),0);
+    await page.screenshot({path:path.join(dir,'candidate-desktop.png'),fullPage:true});
+    await page.setViewportSize({width:370,height:571});await page.evaluate(()=>window.scrollTo(0,0));
+    const box=await page.getByRole('button',{name:'重新產生架構',exact:true}).boundingBox();assert.ok(box&&box.y+box.height<=571);
+    await page.screenshot({path:path.join(dir,'candidate-mobile.png'),fullPage:true});
+    await page.reload();await page.getByRole('button',{name:'採用此版本',exact:true}).waitFor();
+    assert.equal(await page.locator('.reader-body .reading').textContent(),doc.candidates[0].text);
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+    const report={status:'passed',realLocalModel:true,syntheticOnly:true,elapsedSeconds:(Date.now()-started)/1000,model:'Qwen2.5 7B Q4_K_M / llama.cpp b10853 Vulkan',checks:['click starts real local plan','no candidate before confirmation','confirm starts real full text','candidate displayed and persisted','original unchanged','manual adoption required','clean output default','reload persists','370x571 primary action visible','no browser external requests'],plan,candidate:doc.candidates[0].text,errors,external,dir};
+    fs.writeFileSync(path.join(evidence,'local-ai-browser.json'),JSON.stringify(report,null,2)+'\n');
+    console.log(JSON.stringify(report));
+  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -2,6 +2,7 @@ const $=selector=>document.querySelector(selector);
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let state=null,selected='',comparison='',view='original',showDiff=false,busy=false;
 let lastRefresh=0,deferredRender=false;
+let aiState={available:false,model:'本機模型',jobs:[]},aiRequest=false,aiPolling=false;
 const settingDrafts=new Map(),settingTimers=new Map(),settingSequences=new Map(),dirtySettings=new Set();
 const dialog=$('#dialog');
 const labels={pending:'待你審核',accepted:'已採用',rejected:'已退回'};
@@ -80,8 +81,7 @@ function settingsHTML(document){
       <div class="field"><label for="length">篇幅偏好</label><select id="length" data-setting="length">${lengthOptions.map(option=>`<option value="${escape(option)}" ${settings.length===option?'selected':''}>${escape(option||'未指定')}</option>`).join('')}</select></div>
       <div class="field"><label for="instructions">其他要求</label><textarea id="instructions" data-setting="instructions" maxlength="4000" placeholder="寫下必須保留、不能新增或需要特別處理的內容。">${escape(settings.instructions)}</textarea></div>
     </form>
-    <div class="connection-card"><span class="status-dot" aria-hidden="true"></span><div><strong>ChatGPT 網頁版尚未連接</strong><small>一鍵送出與自動回寫尚未完成。</small></div></div>
-    <button class="primary wide" data-action="start">開始改稿</button>
+    <div id="ai-controls">${aiControls(document)}</div>
     <p id="start-status" class="start-note" role="status"></p>
     <p id="settings-state" class="saved-state" role="status">${dirtySettings.has(document.id)?'尚未保存':'設定已保存'}</p>
     <details class="secondary-tools"><summary>改稿依據與其他操作</summary><div class="tool-list">
@@ -89,10 +89,78 @@ function settingsHTML(document){
       <button data-action="packet">下載／複製改稿材料</button>
       <button data-action="candidate">手動帶回候選</button>
       <button data-action="export-current">匯出目前版本</button>
-      <button data-action="backup">匯出完整備份</button>
+      <button data-action="backup">匯出稿件與材料備份</button>
       <button data-action="restore">匯入備份</button>
     </div></details>
   </aside>`;
+}
+function aiControls(document){
+  const job=aiState.jobs.filter(j=>j.documentId===document.id).at(-1);
+  const running=aiState.jobs.some(j=>['queued','running'].includes(j.status));
+  let status='',action='';
+  if(job){
+    if(['queued','running'].includes(job.status)){
+      status=(job.kind==='plan'?'正在整理架構':'正在產生完整候選')+' · '+Math.max(0,Math.floor((Date.now()-Date.parse(job.createdAt))/1000))+' 秒';
+      action='<button data-action="stop-ai" data-job="'+escape(job.id)+'">停止這次任務</button>';
+    }else if(job.status==='awaiting_confirmation'){
+      status='架構已準備好，確認後才會生成全文。';
+      action='<button class="primary wide" data-action="view-plan" data-job="'+escape(job.id)+'">查看並確認架構</button>';
+    }else if(job.status==='completed'){
+      status='候選已保存，請閱讀後決定是否採用。';
+      action='<button data-action="read-ai-result" data-candidate="'+escape(job.candidateId)+'">閱讀候選結果</button>';
+    }
+    else status=job.error||(job.status==='cancelled'?'已停止，沒有新增候選。':'任務未完成，請重試。');
+  }
+  return '<div class="connection-card"><span class="status-dot" aria-hidden="true"></span><div><strong>'+escape(aiState.available?aiState.model:'本機模型尚未就緒')+'</strong><small>在這台電腦執行，不扣雲端模型額度。先確認架構，再生成全文。已核准的材料會一起使用。</small></div></div>'
+    +'<button class="'+(job?.status==='awaiting_confirmation'?'wide':'primary wide')+'" data-action="start" '+(!aiState.available||running||aiRequest?'disabled':'')+'>'+(job?'重新產生架構':'開始改稿')+'</button>'
+    +'<p id="ai-progress" role="status" aria-live="polite">'+escape(status)+'</p>'+action;
+}
+async function startAI(documentId,planId){
+  if(aiRequest)return;
+  aiRequest=true;
+  try{
+    if(!await saveSettingsNow(documentId))throw Error('設定尚未保存，因此沒有送出任務。請稍後再試。');
+    if(selected!==documentId)throw Error('已切換稿件，因此沒有送出任務。');
+    const doc=state.documents.find(d=>d.id===documentId);
+    aiState=await api('/api/ai/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({documentId,sourceVersion:doc.sourceVersion,revision:state.revision,...(planId?{planId}:{})})});
+    if(dialog.open)closeDialog();
+    render();
+    report(planId?'本機開始產生完整候選，原稿會保留。':'本機開始整理架構，完成後請先確認。');
+  }catch(error){report(error.message,true);}
+  finally{aiRequest=false;if($('#ai-controls'))$('#ai-controls').innerHTML=aiControls(currentDocument());}
+}
+function viewPlan(jobId){
+  const job=aiState.jobs.find(j=>j.id===jobId),documentId=selected;
+  if(!job||job.documentId!==documentId)return;
+  openDialog('確認整篇架構','<p class="tip">請讀完整體順序與保留內容。需要調整時，關閉後修改「其他要求」，再重新產生架構。這份架構尚不是改稿全文。</p><div class="reading plan-reading">'+escape(job.text)+'</div><div class="actions"><button id="confirm-plan" class="primary">確認架構，生成全文</button></div>');
+  $('#confirm-plan').onclick=()=>startAI(documentId,job.id);
+}
+async function pollAI(){
+  if(!state||busy||aiRequest||aiPolling)return;
+  aiPolling=true;
+  try{
+    const fresh=await api('/api/ai'),changed=JSON.stringify(fresh)!==JSON.stringify(aiState);
+    aiState=fresh;
+    if(changed){
+      const revision=state.revision,data=await api('/api/state');
+      if(!busy&&state.revision===revision){
+        state=data;
+        const completed=aiState.jobs.filter(j=>j.documentId===selected&&j.status==='completed').at(-1);
+        if(completed&&comparison!==completed.candidateId){comparison=completed.candidateId;view='candidate';showDiff=false;}
+        if(!dirtySettings.has(selected)&&!document.activeElement?.matches?.('[data-setting]'))render();
+        else deferredRender=true;
+        const latest=aiState.jobs.filter(j=>j.documentId===selected).at(-1);
+        if(latest?.status==='completed')report('候選已保存，請閱讀後決定是否採用。');
+        else if(latest?.status==='awaiting_confirmation')report('架構已準備好，請先查看並確認。');
+      }
+    }
+    if(changed&&$('#ai-controls'))$('#ai-controls').innerHTML=aiControls(currentDocument());
+    else{
+      const job=aiState.jobs.filter(j=>j.documentId===selected).at(-1);
+      if(job&&['queued','running'].includes(job.status)&&$('#ai-progress'))$('#ai-progress').textContent=(job.kind==='plan'?'正在整理架構':'正在產生完整候選')+' · '+Math.max(0,Math.floor((Date.now()-Date.parse(job.createdAt))/1000))+' 秒';
+    }
+  }catch{$('#connection').textContent='本機未連線';}
+  finally{aiPolling=false;}
 }
 function readerHTML(document){
   const candidate=document.candidates.find(item=>item.id===comparison)||latestCandidate(document);
@@ -203,7 +271,7 @@ function review(status){
   openDialog(status==='accepted'?'採用這份候選':'退回這份候選',`<form id="review-form"><p class="tip">${status==='accepted'?'採用後會成為目前版本。原稿與既有候選仍會保留。':'退回後仍保留候選與理由，方便回看。'}</p><label for="review-note">你的理由</label><textarea class="short" id="review-note" name="reviewNote" required maxlength="2000"></textarea><div class="actions"><button type="submit" class="primary">${status==='accepted'?'確認採用':'確認退回'}</button></div></form>`);
   $('#review-form').onsubmit=async event=>{event.preventDefault();if(await mutate('review',{documentId:document.id,candidateId:candidate.id,status,reviewNote:new FormData(event.target).get('reviewNote')})){closeDialog();render();report(status==='accepted'?'已採用，原稿與版本紀錄仍保留。':'已退回，原因已記錄。');}};
 }
-async function backup(){try{const fresh=await api('/api/state');download('稿件工作檯-備份-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(fresh,null,2),'application/json');report('完整備份已送交瀏覽器下載，請確認檔案已保存。');}catch(error){report(error.message,true);}}
+async function backup(){try{const fresh=await api('/api/state');download('稿件工作檯-備份-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(fresh,null,2),'application/json');report('稿件與材料備份已送交瀏覽器下載；任務日誌與待確認架構另外保存在本機。');}catch(error){report(error.message,true);}}
 
 $('#new-document').onclick=newDocument;$('#rename').onclick=renameDocument;
 $('#documents').onclick=event=>{const button=event.target.closest('[data-doc]');if(button)setSelectedDocument(button.dataset.doc);};
@@ -223,10 +291,12 @@ $('#workspace').onclick=async event=>{
   switch(button.dataset.action){
     case 'new':newDocument();break;
     case 'start':{
-      const documentId=document.id,saved=await saveSettingsNow(documentId),status=selected===documentId?$('#start-status'):null;
-      if(status)status.textContent=saved?'尚未連接 ChatGPT 網頁版，因此沒有送出任務，也沒有建立候選。設定已保存在這份稿件。':'設定尚未保存，因此沒有送出任務。請確認本機工作檯可用後再試。';
+      await startAI(document.id);
       break;
     }
+    case 'view-plan':viewPlan(button.dataset.job);break;
+    case 'read-ai-result':comparison=button.dataset.candidate;view='candidate';showDiff=false;render();$('.reader-card').scrollIntoView({behavior:'smooth',block:'start'});break;
+    case 'stop-ai':try{aiState=await api('/api/ai/cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:button.dataset.job})});render();report('已要求停止本機任務。');}catch(error){report(error.message,true);}break;
     case 'materials':materials();break;
     case 'candidate':newCandidate();break;
     case 'packet':{const documentId=document.id;if(await saveSettingsNow(documentId)){if(selected===documentId)packet(documentId);else report('已切換稿件，改稿材料沒有開啟。',true);}else report('設定尚未保存，改稿材料沒有開啟。請確認本機工作檯可用後再試。',true);break;}
@@ -265,8 +335,9 @@ async function refreshState(){
 window.addEventListener('focus',()=>{if(Date.now()-lastRefresh>1500)refreshState();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshState();});
 setInterval(refreshState,20000);
+setInterval(pollAI,1500);
 async function load(){
-  try{state=await api('/api/state');selected=state.documents[0]?.id||'';comparison=latestCandidate(currentDocument())?.id||'';view=comparison?'candidate':'original';lastRefresh=Date.now();render();}
+  try{[state,aiState]=await Promise.all([api('/api/state'),api('/api/ai')]);selected=state.documents[0]?.id||'';comparison=latestCandidate(currentDocument())?.id||'';view=comparison?'candidate':'original';lastRefresh=Date.now();render();}
   catch(error){$('#connection').textContent='本機未連線';$('#workspace').innerHTML='<section class="empty"><h2>暫時無法讀取稿件</h2><p>請確認本機工作檯已啟動，再重新整理頁面。現有資料不會被清空。</p><button id="retry">重新讀取</button></section>';report(error.message,true);$('#retry').onclick=()=>location.reload();$('#new-document').disabled=true;}
 }
 load();

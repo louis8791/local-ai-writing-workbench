@@ -46,7 +46,7 @@ export function command(state, type, p={}) {
     if(!d) fail('找不到對應稿件');
     if(type==='addCandidate') {
       if(p.sourceVersion!==d.sourceVersion) fail('原稿版本不符，請重新選取稿件');
-      d.candidates.push({id:randomUUID(),sourceVersion:d.sourceVersion,text:p.text,externalSource:p.externalSource,reason:p.reason,status:'pending',createdAt:stamp(),reviewedAt:'',reviewNote:''});
+      d.candidates.push({id:p.id||randomUUID(),sourceVersion:d.sourceVersion,text:p.text,externalSource:p.externalSource,reason:p.reason,status:'pending',createdAt:stamp(),reviewedAt:'',reviewNote:''});
     } else {
       const c=d.candidates.find(c=>c.id===p.candidateId);
       if(!c || c.status!=='pending') fail('只能審核待審候選');
