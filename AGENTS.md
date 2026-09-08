@@ -7,3 +7,7 @@
 原稿唯讀，候選需對應 sourceVersion，人工採用才更新 currentId。不得將 private-data 或含真稿的備份納入版本控制。程式只有 Node 內建模組，不新增相依套件處理已有功能。測試使用合成文字，node --test test.mjs。
 
 每次變更在 Obsidian Change Log 記錄；純執行檢查不另寫流水帳。
+
+## Owner 最終使用位置確認（2026-09-08）
+
+Owner 明確要求「必須保留獨立網站內啟動改稿」。因此ChatGPT內嵌互動App候選不採用；不能把產品搬進ChatGPT來滿足部分條件。維持獨立網站、ChatGPT網頁版、不使用模型API、自動回寫四條件；正式整合仍未確認。UI修復繼續，不能以新增按鈕或人工搬稿宣稱AI一鍵往返完成。

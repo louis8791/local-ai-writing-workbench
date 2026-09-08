@@ -15,10 +15,25 @@ test('原稿到採用、重啟、備份還原與失敗不覆蓋',async()=>{
   try{
     assert.equal((await send('addDocument',{title:'合成測試稿',original:'甲先核對資料。乙再確認。'})).status,200);
     const d=state.documents[0];
+    assert.equal((await send('renameDocument',{documentId:d.id,title:''})).status,200);
+    assert.equal(state.documents[0].title,'未命名稿件');
+    assert.equal(state.documents[0].original,d.original);
+    assert.equal(state.documents[0].fingerprint,d.fingerprint);
+    assert.equal(state.documents[0].sourceVersion,d.sourceVersion);
+    assert.equal((await send('saveSettings',{documentId:d.id,settings:{purpose:'課程逐字稿',audience:'初學者',length:'保留內容',instructions:'不要改數字'}})).status,200);
+    assert.equal(state.documents[0].settings.instructions,'不要改數字');
+    const settingsBefore=JSON.stringify(state);
+    assert.equal((await send('saveSettings',{documentId:d.id,settings:{purpose:3}})).status,400);
+    assert.equal(JSON.stringify(state),settingsBefore);
+    assert.equal((await send('renameDocument',{documentId:'missing',title:'x'})).status,400);
+    const untitled=command(emptyState(),'addDocument',{original:'  原有空白。\n'});
+    assert.equal(untitled.documents[0].title,'未命名稿件');
+    assert.equal(untitled.documents[0].original,'  原有空白。\n');
     assert.equal((await send('addMaterial',{kind:'criterion',title:'保真',text:'保留行動者與順序。',approved:false})).status,400);
     assert.equal((await send('addMaterial',{kind:'criterion',title:'保真',text:'保留行動者與順序。',approved:true})).status,200);
     const packet=await(await fetch(base+'/api/packet?id='+d.id+'&materials='+state.materials[0].id)).json();
     assert.ok(packet.text.includes(d.sourceVersion));assert.ok(packet.text.includes(d.original));assert.ok(packet.text.includes('保留行動者與順序。'));
+    assert.ok(packet.text.includes('用途：課程逐字稿'));assert.ok(packet.text.includes('其他要求：不要改數字'));
     assert.equal((await send('addCandidate',{documentId:d.id,sourceVersion:'wrong',text:'乙再確認。',externalSource:'合成',reason:'測試'})).status,400);
     assert.equal((await send('addCandidate',{documentId:d.id,sourceVersion:d.sourceVersion,text:'甲先核對資料，再由乙確認。',externalSource:'人工合成測試',reason:'合併句子，保留角色和順序'})).status,200);
     let c=state.documents[0].candidates[0];assert.equal(c.status,'pending');assert.equal(state.documents[0].currentId,d.sourceVersion);

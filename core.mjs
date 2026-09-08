@@ -4,6 +4,11 @@ const string = (v, name, max=200000, empty=false) => typeof v === 'string' && v.
 const list = (v, max) => Array.isArray(v) && v.length <= max ? v : fail('資料清單格式或數量不正確');
 const id = v => string(v, '識別碼', 80);
 const stamp = () => new Date().toISOString();
+const documentTitle = value => value === undefined || (typeof value === 'string' && !value.trim()) ? '未命名稿件' : string(value,'稿件名稱',120);
+const settings = value => {
+  if(!value || typeof value !== 'object' || Array.isArray(value)) fail('改稿設定格式不正確');
+  return Object.fromEntries(['purpose','audience','length','instructions'].map(key=>[key,string(value[key]??'','改稿設定',key==='instructions'?4000:200,true)]));
+};
 export const fingerprint = text => createHash('sha256').update(text).digest('hex');
 export const emptyState = () => ({format:'manuscript-workbench',version:1,revision:0,documents:[],materials:[]});
 export function validateState(input) {
@@ -19,7 +24,7 @@ export function validateState(input) {
       return {id:unique(c.id),sourceVersion,text:string(c.text,'候選稿'),externalSource:string(c.externalSource,'外部來源',120),reason:string(c.reason,'修改理由',2000),status:['pending','accepted','rejected'].includes(c.status)?c.status:fail('候選狀態不正確'),createdAt:string(c.createdAt,'時間',50),reviewedAt:string(c.reviewedAt,'審核時間',50,true),reviewNote:string(c.reviewNote,'審核紀錄',2000,true)};
     });
     if(d.currentId!==sourceVersion && !candidates.some(c=>c.id===d.currentId && c.status==='accepted')) fail('目前採用版本不存在');
-    return {id:docId,title:string(d.title,'稿件名稱',120),original,sourceVersion,fingerprint:d.fingerprint,createdAt:string(d.createdAt,'時間',50),currentId:d.currentId,candidates};
+    return {id:docId,title:string(d.title,'稿件名稱',120),original,sourceVersion,fingerprint:d.fingerprint,createdAt:string(d.createdAt,'時間',50),currentId:d.currentId,candidates,...(d.settings===undefined?{}:{settings:settings(d.settings)})};
   });
   return {format:input.format,version:1,revision:input.revision,documents,materials};
 }
@@ -27,7 +32,12 @@ export function command(state, type, p={}) {
   const next=structuredClone(state);
   if(type==='addDocument') {
     const sourceVersion=randomUUID(), original=string(p.original,'原稿');
-    next.documents.push({id:randomUUID(),title:string(p.title,'稿件名稱',120),original,sourceVersion,fingerprint:fingerprint(original),createdAt:stamp(),currentId:sourceVersion,candidates:[]});
+    next.documents.push({id:randomUUID(),title:documentTitle(p.title),original,sourceVersion,fingerprint:fingerprint(original),createdAt:stamp(),currentId:sourceVersion,candidates:[]});
+  } else if(type==='renameDocument' || type==='saveSettings') {
+    const d=next.documents.find(d=>d.id===p.documentId);
+    if(!d) fail('找不到對應稿件');
+    if(type==='renameDocument') d.title=documentTitle(p.title);
+    else d.settings=settings(p.settings);
   } else if(type==='addMaterial') {
     if(p.approved!==true) fail('請先確認這份材料已由你核准');
     next.materials.push({id:randomUUID(),title:p.title,text:p.text,kind:p.kind,approved:true,createdAt:stamp()});
@@ -57,5 +67,6 @@ export function command(state, type, p={}) {
   return validateState(next);
 }
 export function materialPacket(d, selected) {
-  return `# 改稿材料\n\n稿件：${d.title}\n原稿版本：${d.sourceVersion}\n原稿校驗：${d.fingerprint}\n\n## 任務\n先判斷哪些內容需要修改、哪些應保留。保持來源事實與限制。若要產出完整稿，先提供整體架構供人工確認。回傳候選與修改理由，並保留上方原稿版本。\n\n## 判準與人工核准範例\n${selected.length ? selected.map(m=>`### ${m.kind==='example'?'核准範例':'判準'}：${m.title}\n${m.text}`).join('\n\n'):'未選取額外材料。'}\n\n## 原稿\n${d.original}\n`;
+  const preferences=d.settings?Object.entries({purpose:'用途',audience:'讀者',length:'篇幅',instructions:'其他要求'}).filter(([key])=>d.settings[key]).map(([key,label])=>label+'：'+d.settings[key]).join('\n'):'';
+  return `# 改稿材料\n\n稿件：${d.title}\n原稿版本：${d.sourceVersion}\n原稿校驗：${d.fingerprint}\n\n## 任務\n先判斷哪些內容需要修改、哪些應保留。保持來源事實與限制。若要產出完整稿，先提供整體架構供人工確認。回傳候選與修改理由，並保留上方原稿版本。\n\n## 本次設定\n${preferences || '未指定額外設定。'}\n\n## 判準與人工核准範例\n${selected.length ? selected.map(m=>`### ${m.kind==='example'?'核准範例':'判準'}：${m.title}\n${m.text}`).join('\n\n'):'未選取額外材料。'}\n\n## 原稿\n${d.original}\n`;
 }
