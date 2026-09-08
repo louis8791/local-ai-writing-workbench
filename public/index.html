@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>稿件工作檯</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<div class="shell">
+<aside><div class="brand"><span class="brandmark">稿</span><div><strong>稿件工作檯</strong><small>留住原稿，慢慢改好。</small></div></div><button id="new-document" class="primary wide">＋ 匯入原稿</button><div class="sidebar-label">我的稿件 <span id="count">0</span></div><nav id="documents" aria-label="稿件清單"><p class="muted">正在讀取本機資料…</p></nav><div class="sidebottom"><button id="materials-button">判準與核准範例</button><button id="backup">匯出完整備份</button><button id="restore">匯入備份</button><div class="local"><span></span>僅在這台電腦保存</div></div></aside>
+<main><header><div><p class="eyebrow">你的稿件，由你決定</p><h1 id="title">開始一份稿件</h1></div><span class="badge" id="connection">連線中</span></header><div id="notice" role="status" aria-live="polite"></div><div id="error" role="alert" hidden></div><div id="workspace"><section class="empty"><p>正在開啟工作檯…</p></section></div><footer>原稿獨立保存 · 外部改稿人工帶回 · 候選經你採用才成為目前版本</footer></main>
+</div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="關閉視窗">✕</button></div><div id="dialog-content"></div><p id="dialog-error" role="alert" hidden></p></dialog>
+<input id="restore-file" type="file" accept=".json,application/json" hidden>
+</body></html>
