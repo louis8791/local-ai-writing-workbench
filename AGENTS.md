@@ -30,3 +30,7 @@ Owner 已明確選擇「日常改稿不扣 ChatGPT／Codex 額度、不付 LLM A
 Scope：project-specific。Evidence：本機 GPU 生成與隔離候選保存 verified；正式按鈕整合與長稿品質 pending check。Qwen2.5-7B-Instruct Q4_K_M + llama.cpp b10853 Vulkan 已在 RX 9060 XT 16 GB 上完成四個合成短測試，生成約 64 token/s；五項隔離回寫檢查通過。精確格式仍有多冒號與 CRLF 差異，不宣稱全數品質通過。尚未訓練、未修改真稿、未將測試候選放入正式資料。細節與模型來源見本機 repo/LOCAL_MODEL_BASELINE.md 及 Runs/2026-09-08-本機模型首次生成與隔離回寫.md。
 
 下一關是正式頁面本機任務往返與代表性稿件品質驗證，先不買硬體、不做大規模訓練。模型與 runtime 各在 E:\稿件工作檯\models、runtime，均不進 repo。
+
+## 架構教材接線（2026-09-14）
+
+Scope：project-specific。Evidence：接線與版本保護 verified；架構品質未通過。使用者要求教本機模型，新增 architecture-lesson.md v2，實際送入架構與全文提示；任務保存教材雜湊，舊教材架構拒絕確認，需重新生成。教材来自既有全課導向、理解依賴、來源保真裁決；合成對照例為編輯者示範，不是Owner核准佳作。未做權重微調。三項整合測試通過。真稿v1及兩份合成遷移輸出已保存，仍見空泛段落作用和限制遺漏，不能宣稱教會；真稿v2另見本輪Run。
