@@ -126,3 +126,9 @@ frame-before-fidelity-1 兩階段介入也已完成，不經教師修正中間�
 Scope: project-specific。Evidence: plan grounded in verified failures; future outcomes pending。
 使用者要求「規劃如何教會」。規劃存 E:/稿件工作檯/evidence/teaching-plan-20260914.md：六階段為能力診斷、必要修改/正確保留、完整架構、自主新稿盲測、確認架構後全文、正式工作檯整合。單一缺口限制有實質差異的教學介入數，既有失敗计入，不無限堆提示；若再無改善先評估本機能力/小規模微調可行性，不保證當前模型必能學會。
 固定流程才用fresh-suite-2，教師修正不算自主成功，架構過不代替全文過；日常本機與教學Codex額度分開。此輪只有規劃和紀錄，未啟動推理/下載/訓練/正式替換；先按新規劃安排診斷，不延續無界限試跑。
+
+## 2026-09-14 CP後第一階段診斷完成
+Scope: project-specific。Evidence: verified local inference + independent review。
+12題合成正反診斷完成，571.140秒；11/12綜合語意通過，錯例辨認6/6、好例保留5/6，機械檢查12/12。q08把忠實濃縮誤判缺漏；q11核心定位通過，但後續修稿不能只替換該片段而漏查整句。詳見E:/稿件工作檯/repo/PHASE1_DIAGNOSTIC.md及private-data/training-v1/phase1-diagnostic-1/semantic-review.json。
+下一步聚焦忠實濃縮保留與最小修改後整句一致性，不把本次短題通過當成修正文/完整架構/全文學會。fresh-suite-2未送模。原稿SHA仍89101ac53f708dba579377782b44a81c1639e370d1925d584b87f62c092b8b85，候選0/currentIsSource=true；本輪推理全結束。
+既有CP工程bea15a8與Vault4315f02已推並遠端核對；Vault因原工作目錄其他專案7件衝突使用codex/manuscript-teaching-cp-20260914隔離分支。此次另保存診斷腳本的逐字副本與結果摘要，原始私有資料保留本機，正式工作檯方法不變。
