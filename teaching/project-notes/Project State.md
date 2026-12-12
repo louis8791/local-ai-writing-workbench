@@ -596,4 +596,9 @@ Owner規則：把/被要少用；正式一點的文字應摒棄口語，本題�
 ## 2026-12-12 GitHub教材與專案文件公開同步
 Scope: project-specific；Evidence: Owner明確授權公開教材/教法/文件，不含私人稿件、憑證及模型。
 已匯出24份教材與T7/T8裁決、19筆Owner歷史回答及修正、12歷史套件；公開檔在repo/teaching。只提交明列文件/教材，不提交既有程式WIP或整包private-data；本批仍0實操/0訓練，22題未核准。
-遠端目標 https://github.com/louis8791/local-ai-writing-workbench ，branch codex/workbench-phase3。提交與遠端驗證以GitHub提交及本輪驗收紀錄為準，不以文件存在代替推送證據。
+遠端目標 https://github.com/louis8791/local-ai-writing-workbench ，branch codex/workbench-phase3。提交/推送及遠端驗證待本輪後續直接證據回填，不預先宣稱完成。
+
+## 2026-12-12 教材同步已推送並經遠端核對
+Scope: project-specific；Evidence: GitHub branch SHA與90個變更檔blob逐一相同、4個代表檔完整內容讀回verified。
+公開repository：https://github.com/louis8791/local-ai-writing-workbench，branch codex/workbench-phase3；教材內容提交 01a9ece7520ebe8e38ce28b9dcf698df113bb567。完整教材入口 teaching/README.md，公開同步結果 teaching/PUBLICATION.md。
+24教材、19筆Owner教學回答及修正、12歷史套件與最新文件已公開；T7/T8正文確認、22題仍待裁決，本批仍未訓練。私人正式稿件、憑證、模型/權重、資料庫/備份及程式WIP未上傳。新增ignore保護；全域入口檔未改，鏡像更新不適用。

@@ -420,3 +420,8 @@ Owner規則：把/被要少用；正式一點的文字應摒棄口語，本題�
 目前T7正文核准、T8正文Owner親寫，其餘22題未核准；原24份Agent草案不覆寫，Owner版本由receipt另存。T8的Agent附加分析不自動繼承核准。
 實操狀態：這24份0載模/0生成/0訓練；10/15舊contrast-repair確有8步及12份比較、未採用，不能當本輪已訓練。前面T8待評版本是Agent草案，不是Qwen輸出。後續呈現須明標三類身分：Agent草案、Owner正例、本機原答；理解教法/寫入文件/模型輸出/權重學習/Owner採用分開。
 證據 E:/稿件工作檯/private-data/expanded-curriculum-20261024/owner-decisions/T8-body-20261027.json；原資料hash保持。未因此新開推論、訓練或追加舊步數。
+
+## 2026-12-12 教材同步已推送並經遠端核對
+Scope: project-specific；Evidence: GitHub branch SHA與90個變更檔blob逐一相同、4個代表檔完整內容讀回verified。
+公開repository：https://github.com/louis8791/local-ai-writing-workbench，branch codex/workbench-phase3；教材內容提交 01a9ece7520ebe8e38ce28b9dcf698df113bb567。完整教材入口 teaching/README.md，公開同步結果 teaching/PUBLICATION.md。
+24教材、19筆Owner教學回答及修正、12歷史套件與最新文件已公開；T7/T8正文確認、22題仍待裁決，本批仍未訓練。私人正式稿件、憑證、模型/權重、資料庫/備份及程式WIP未上傳。新增ignore保護；全域入口檔未改，鏡像更新不適用。

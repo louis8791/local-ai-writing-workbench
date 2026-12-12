@@ -421,14 +421,14 @@
     },
     {
       "path": "teaching/project-notes/ROADMAP.md",
-      "bytes": 45290,
-      "sha256": "357882d3047fac853a26819eeb769e25d42ec567c0a3d348ed0f7b1e561fe9d2",
+      "bytes": 46020,
+      "sha256": "a423b89a3a2c973294db2eb3f6055fe15ee1282c91df1634d6131d457d177b4e",
       "source": "Obsidian專案文件公開鏡像"
     },
     {
       "path": "teaching/project-notes/Project State.md",
-      "bytes": 100974,
-      "sha256": "20392e6104f71d3da72b7fe1f4b84f27a0af645a11eca5a9b435ade04e212122",
+      "bytes": 101704,
+      "sha256": "7ba00c1ac52d79c1a9fb234e76994093965d81cfd12abbbfbeeaf43a7aa7c1d8",
       "source": "Obsidian專案文件公開鏡像"
     },
     {
@@ -439,9 +439,16 @@
     },
     {
       "path": "teaching/README.md",
-      "bytes": 4606,
-      "sha256": "6ff826ddb0f06cb6832177bb776772b7b543791f24b936e9916b631771b3a3dd",
+      "bytes": 4662,
+      "sha256": "312e3252106ec4c7a8ca893ab93cb6445505714ce6f86ec36d70efdfe5e1f731",
       "source": "本次整理"
+    },
+    {
+      "path": "teaching/PUBLICATION.md",
+      "sha256": "b48540a73d65fec5c72591f02e6858875e1662df5d3d6b0f57725eebd4c1468c",
+      "bytes": 1464,
+      "source": "GitHub實際遠端讀回驗證"
     }
-  ]
+  ],
+  "content_commit": "01a9ece7520ebe8e38ce28b9dcf698df113bb567"
 }
