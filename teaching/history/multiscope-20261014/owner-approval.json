@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-14",
+  "owner_message": "核准 D1、D2、E1、E2、F1，以及修改後的 F2。現在開始訓練，照凍結設定最多 21 步，再跟底模比較，確認有沒有進步、其他內容有沒有退步。",
+  "newly_approved_ids": [
+    "D1",
+    "D2",
+    "E1",
+    "E2",
+    "F1",
+    "F2"
+  ],
+  "inherited_A_approval": "[本機資料路徑]",
+  "approved_target_hashes": {
+    "A": "b3e5971ceffef9443da9089351f0699681caa7f997ed49e7c3ca906d26b11ce5",
+    "D1": "b9a2b82b8fd39e74b6695b4e9e018e8667520d31133a449d13d0a061ee274954",
+    "D2": "ae1b3182f31af826dca25b895ea9a18879472f9bb02a8644e8d32f84efd89d2f",
+    "E1": "5914afb467e557a48e1e81af57d6f2ecb8637ca7c5c03391bd1d033c506fec4e",
+    "E2": "909711e2efd5da405e54643f40a28c7424c4023e2864ccc8566e17b552dea401",
+    "F1": "396a24693dc7be38dd3490a020e891f2ee08e542cf1238db70fca013e3479e24",
+    "F2": "dfe5bcc395b73cbb78263a297165782fdbf11837f71f8b9bc165cbccb59f32ee"
+  },
+  "approved_input_hashes": {
+    "A": "39b9820b75eeeb4de26753abe0f332b912867c053c7b0af6804d3f23dc87c00b",
+    "D1": "8a479bf5f949febdeb51620311ba5f81add77b42c359d4672c775e648778e085",
+    "D2": "1fce417a85ed72434c611988a0615d67dadf359afda7a58c571ea1876356d4df",
+    "E1": "fee9956677f904173359050ce0177f1d74fec61d6055835a87c39d9c6f0c4e51",
+    "E2": "756ac8616f808ffd1b6af5616f6c7a8776a44f8bfde3fd9f86695610697f20ab",
+    "F1": "c20053b3beb210527d011efde3362a7227fcfa3d10d948da05eeb79d756dec75",
+    "F2": "308175747ea285a340e01fcab5ea44abca6049fcfa0b541ef4695f896cf912d1"
+  },
+  "material_revision": "F2-role-r2",
+  "maximum_training_steps": 21,
+  "approval_of_model_candidate": false
+}

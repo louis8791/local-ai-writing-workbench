@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-12",
+  "repository": "louis8791/local-ai-writing-workbench",
+  "curriculum_24": 24,
+  "approved_bodies": [
+    "T7",
+    "T8"
+  ],
+  "pending_cases": 22,
+  "owner_archive": 19,
+  "history_packages": 12,
+  "model_executed_for_curriculum_24": false,
+  "files": [
+    {
+      "path": "teaching/curriculum-24/agent-drafts.json",
+      "bytes": 88374,
+      "sha256": "15ef10a4eeb3dc4c87ee72dc48db6fb2d6d29ba88a3b2ad26bd38b97fa854005",
+      "source": "expanded-curriculum-20261024/training-rows-PENDING.json"
+    },
+    {
+      "path": "teaching/curriculum-24/approval-status.json",
+      "bytes": 829,
+      "sha256": "770866fedc674e543a03bfe4b93ff64585d6d5523c4472081f00ff2dd62c750f",
+      "source": "expanded-curriculum-20261024/approval-status.json"
+    },
+    {
+      "path": "teaching/curriculum-24/owner-decisions/T7.json",
+      "bytes": 1188,
+      "sha256": "9563df66a1be7ee06b5b15e45c3947095e7a14537c3b6dd6f43213f7b03afbb9",
+      "source": "expanded-curriculum-20261024/owner-decisions/T7-body-20261027.json"
+    },
+    {
+      "path": "teaching/curriculum-24/owner-decisions/T8.json",
+      "bytes": 2018,
+      "sha256": "bdd1c35827db19d9e088fa00ebdd27d9fe371da2b281825a1b77cf7db7081bf1",
+      "source": "expanded-curriculum-20261024/owner-decisions/T8-body-20261027.json"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T1.md",
+      "bytes": 2062,
+      "sha256": "6a9d59bb7eb7020daf33ac2c5e0b0e8522947c3040696c3e938ca33e60ee139d",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T2.md",
+      "bytes": 1981,
+      "sha256": "b87de7b266a1bb911761f3a249400dc57929939775239c6d690e408aebea412c",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T3.md",
+      "bytes": 2353,
+      "sha256": "7c7aaec584e988167c0577825a90de7215bc6bf1699ab4d9d630927a8ab0f4bb",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T4.md",
+      "bytes": 2419,
+      "sha256": "e33d3e78cbf27ed11589d9fbedf27b50fce4b147ed4c255a05614d1837140c76",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T5.md",
+      "bytes": 1398,
+      "sha256": "15fd0845bf770f35c7c24505f796c39f28ea9ed0bfee8812db6caf8fae84b6ee",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T6.md",
+      "bytes": 1315,
+      "sha256": "4141b55a667de174b5227b758c1d0a3a89c744bc052217d5e40cc8c3048b5508",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T7.md",
+      "bytes": 1436,
+      "sha256": "e877900f791096dc849c6b776267ef5c45a9b3ef510d5b694c33e4958198f537",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T8.md",
+      "bytes": 1678,
+      "sha256": "644c003cfe1b006080dd9f461b0ce30a7d86f41f5589f07ac29a278d03a6d8bf",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T9.md",
+      "bytes": 1485,
+      "sha256": "83ae8c87f8a91d6bcf51581515cdf5ecc4112ecaa1e45d330bc29122a5e5255e",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T10.md",
+      "bytes": 1558,
+      "sha256": "563daa80627c393729c0f4101a57964ca687c1751ad81f89fbd87a85809e2916",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T11.md",
+      "bytes": 1663,
+      "sha256": "d194c8f79644770e6935ce8c213c77d251a4a67efccea30c61b950d426115574",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T12.md",
+      "bytes": 1012,
+      "sha256": "5bf75a405dce19946802d7a0077ee5fd6a3112cab30a6ff4bfff6a7487a26785",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T13.md",
+      "bytes": 1330,
+      "sha256": "2962e59fb665b138a11e484f3e3ee9b61a1d9048e995aad7113c388d62f3bf78",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T14.md",
+      "bytes": 1307,
+      "sha256": "50ccc294bef28d6fcc1e5683db53c0c303caa383ec0eacba33694ae1e16882fd",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T15.md",
+      "bytes": 1258,
+      "sha256": "95c321a9d2c867a360d7cbe2caa991f9dbda775619e73ce891df175914e49516",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T16.md",
+      "bytes": 1633,
+      "sha256": "83c6766611f4dee5b7925a0caa66cd9f9eabf8b510af275587624bbe09fe6521",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T17.md",
+      "bytes": 1487,
+      "sha256": "8a3007ac85175a42f82277bc47f96413a574038c6be1483e3cfd46d38c87ed71",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T18.md",
+      "bytes": 1477,
+      "sha256": "e3cdfe33e769b7bce6d2cf15560ea9d111fd7d4c587ca180a920bd739ed6cb58",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T19.md",
+      "bytes": 1192,
+      "sha256": "43f6477f664773e84045eb065f4d8662aabfdfe9be2ece98d01a2170f90a3b14",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T20.md",
+      "bytes": 1225,
+      "sha256": "14a83c46e0017b5b0b285c5623535201a1ad9ba263e3edfd3ff33abac8b11236",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T21.md",
+      "bytes": 1363,
+      "sha256": "d4b94549c985f6309fa4fafc36c7736527594b1b1974b4548b40646d4adbab20",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T22.md",
+      "bytes": 1726,
+      "sha256": "57b0a1b15059ed4eeb9eedcab3888d319097145b98f1cead6ce590f169f106b1",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T23.md",
+      "bytes": 1345,
+      "sha256": "4dc5df665c1b164612ac6124b89150cbd2ede879da56adb3a165976199ad11cf",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/lessons/T24.md",
+      "bytes": 2097,
+      "sha256": "7f3526dc0f67b105c8addcf40cbb994820bf8748564675dbb1f2b8789e0a0ccb",
+      "source": "24份教材與獨立Owner裁決"
+    },
+    {
+      "path": "teaching/curriculum-24/README.md",
+      "bytes": 3400,
+      "sha256": "8ebccc04093667a571fe58e3c5fb64261847a0dc3006e52511781a1ba42adf23",
+      "source": "本次整理"
+    },
+    {
+      "path": "teaching/history/qwen-training-review-20261013/candidate-cases.json",
+      "bytes": 11268,
+      "sha256": "ae8662f5b608a32caa3f07adaf0c0f483404441a37632c6fff96cbe948cbc96d",
+      "source": "qwen-training-review-20261013/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/qwen-training-review-20261013/manifest.json",
+      "bytes": 2068,
+      "sha256": "a87a3112fd896580ab9fd110cab18ad5922de7395b70be7cc88f978c180642ac",
+      "source": "qwen-training-review-20261013/manifest.json"
+    },
+    {
+      "path": "teaching/history/multiscope-20261014/candidate-cases.json",
+      "bytes": 26787,
+      "sha256": "e84d4f5f156cb3dd9afcec61327eb02992b4f06e182437349cff9cb72de94caf",
+      "source": "multiscope-20261014/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/multiscope-20261014/owner-approval.json",
+      "bytes": 1639,
+      "sha256": "f63b93dbdcd6c00b981659640ae24c9e69e381c65fefc05d072ae786d9e13e40",
+      "source": "multiscope-20261014/owner-approval.json"
+    },
+    {
+      "path": "teaching/history/multiscope-20261014/SUMMARY.json",
+      "bytes": 4910,
+      "sha256": "337bead81d62ac9020f1d6b025d6dd7d2bf327ddcd981cb26905bd1e3ccbfaea",
+      "source": "multiscope-20261014/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/condition-action-role-20261014/candidate-cases.json",
+      "bytes": 42493,
+      "sha256": "314b21891de3df90ff80258382030dd6f8b4368473d268678fd40b49b109c62f",
+      "source": "condition-action-role-20261014/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/condition-action-role-20261014/owner-approval.json",
+      "bytes": 1683,
+      "sha256": "971ebb23f04c4b0524d64106a15b609b68dde3ed7a27e6a1ddeb044548ec0858",
+      "source": "condition-action-role-20261014/owner-approval.json"
+    },
+    {
+      "path": "teaching/history/condition-action-role-20261014/SUMMARY.json",
+      "bytes": 4544,
+      "sha256": "8c5e90186496f52be59875b302cb600eef720b068e801a932dc09814ecc88e30",
+      "source": "condition-action-role-20261014/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/check-items-20261014/candidate-cases.json",
+      "bytes": 60889,
+      "sha256": "4af3d71e7a9a0a3b8d8b3689f9649ceaf805110e169baef7981444d6c4732dff",
+      "source": "check-items-20261014/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/check-items-20261014/manifest.json",
+      "bytes": 1376,
+      "sha256": "f5b80cf7111a7e64c35e7ee4cd019936005f45c991efc612fbcf667c63425990",
+      "source": "check-items-20261014/manifest.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/lesson-archive.json",
+      "bytes": 13282,
+      "sha256": "a2cda8edbcf6eda3d096f05487368bc9af66d15dafedfd2dca8bdc267dbd2d4c",
+      "source": "owner-lessons-20261015/lesson-archive.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/original-exercises.json",
+      "bytes": 18815,
+      "sha256": "84f8661b8ea32fd7ba8095b656c4457862dc0a4575bbb12800b01752f26169c9",
+      "source": "owner-lessons-20261015/original-exercises.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/original-owner-messages.json",
+      "bytes": 20445,
+      "sha256": "f623ba99738318aa757266ad73cd08b20d9739c36502a9c0eea25c1d84082aa0",
+      "source": "owner-lessons-20261015/original-owner-messages.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/candidate-cases.json",
+      "bytes": 15939,
+      "sha256": "fd5167561194a410926300999b174ec68e55912ca0c6d4056e517d30396630d0",
+      "source": "owner-lessons-20261015/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/owner-approval.json",
+      "bytes": 1877,
+      "sha256": "4bf9b71bc3c0b329c365b97055d714513b0779914eb84f50d85a7677fa10a71b",
+      "source": "owner-lessons-20261015/owner-approval.json"
+    },
+    {
+      "path": "teaching/history/owner-lessons-20261015/SUMMARY.json",
+      "bytes": 2856,
+      "sha256": "477bc6b7e9a5e91394d8ab94b20154a9b3790a3c150a8f0ddb1e04ff21059f12",
+      "source": "owner-lessons-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/function-first-20261015/cases.json",
+      "bytes": 2335,
+      "sha256": "5f68dcb9f89dcc3b7d1c5bf02115ab44f301eb39984f9f0a3820c7247001e843",
+      "source": "function-first-20261015/cases.json"
+    },
+    {
+      "path": "teaching/history/function-first-20261015/candidate-targets.json",
+      "bytes": 1959,
+      "sha256": "aa4cef48ad56eeb0d6c83a29770b420f9d645e157b63a3a40cdf25f0babd0cdc",
+      "source": "function-first-20261015/candidate-targets.json"
+    },
+    {
+      "path": "teaching/history/function-first-20261015/owner-revision.json",
+      "bytes": 1020,
+      "sha256": "5ca52c2131a94db99641e526dad01b9d4f24e75ad54274f4b3a3a105bfd9de69",
+      "source": "function-first-20261015/owner-revision.json"
+    },
+    {
+      "path": "teaching/history/function-first-20261015/SUMMARY.json",
+      "bytes": 875,
+      "sha256": "e1ad15b54df103cf78945d59037370952694d38e6af1e549541b02f5ac6a80c8",
+      "source": "function-first-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/function-first-sft-20261015/candidate-cases.json",
+      "bytes": 5722,
+      "sha256": "be98ef22e510b4480f8192b14a5c5bf77f5b02747afe25ec09b556170388da86",
+      "source": "function-first-sft-20261015/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/function-first-sft-20261015/owner-approval.json",
+      "bytes": 996,
+      "sha256": "4d6851d433f1bb7a6f43f0ffb9723fa937006838701563e1a3bde732608d17e2",
+      "source": "function-first-sft-20261015/owner-approval.json"
+    },
+    {
+      "path": "teaching/history/function-first-sft-20261015/SUMMARY.json",
+      "bytes": 1645,
+      "sha256": "a615740d3a2c2dfad3e367e7c11a7a8ccfec742e026328ecfd0b0e49c2c2c4d8",
+      "source": "function-first-sft-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/owner-contrast-repair-20261015/candidate-cases.json",
+      "bytes": 18397,
+      "sha256": "4e07637fe1cd2d0a86cc94d9ebb2ffe093ee1b41f50431776e41ff80460c4501",
+      "source": "owner-contrast-repair-20261015/candidate-cases.json"
+    },
+    {
+      "path": "teaching/history/owner-contrast-repair-20261015/training-rows.json",
+      "bytes": 10310,
+      "sha256": "d36c39e1baf7f5d6651983cc5c21db9fec681cb2030cd7d101ca9eb373efedaf",
+      "source": "owner-contrast-repair-20261015/training-rows.json"
+    },
+    {
+      "path": "teaching/history/owner-contrast-repair-20261015/owner-approval.json",
+      "bytes": 1171,
+      "sha256": "94545b720be84e199325e2f519f02a847f8bb3fa0336818bd4e1f9ed5c529e81",
+      "source": "owner-contrast-repair-20261015/owner-approval.json"
+    },
+    {
+      "path": "teaching/history/owner-contrast-repair-20261015/SUMMARY.json",
+      "bytes": 1744,
+      "sha256": "8c479bda5f50b2f623236b9604ccd4fdaf636c5807453d2e44ef720c8e17313b",
+      "source": "owner-contrast-repair-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/evidence-pair-sft-20261021/training-rows-PENDING.json",
+      "bytes": 26560,
+      "sha256": "8f40df764aa422ba3029a74272857b1d3f4907988b3bd95635555e706ce98afe",
+      "source": "evidence-pair-sft-20261021/training-rows-PENDING.json"
+    },
+    {
+      "path": "teaching/history/evidence-pair-sft-20261021/proposal.json",
+      "bytes": 1788,
+      "sha256": "1cbc32bae6cc38086d16db084324d7f700af1a5522138db420061f7b5712858a",
+      "source": "evidence-pair-sft-20261021/proposal.json"
+    },
+    {
+      "path": "teaching/history/approved-reference-control-20261015/SUMMARY.json",
+      "bytes": 1699,
+      "sha256": "d5708b116ebedafb1382dd13cb109496deb51d49a109e51fb462632b5912fb39",
+      "source": "approved-reference-control-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/post-source-check-20261015/SUMMARY.json",
+      "bytes": 1939,
+      "sha256": "c30ea4a63acd37f64efbd4ba7020fcebbcda3614ade1b9bdfa08ba7115791ba7",
+      "source": "post-source-check-20261015/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/post-source-check-20261015/semantic-review.json",
+      "bytes": 8439,
+      "sha256": "239a71dc65544461f284442f7290223d04582b67482cb6557ca15ba09382b9fd",
+      "source": "post-source-check-20261015/semantic-review.json"
+    },
+    {
+      "path": "teaching/history/independent-source-check-20261018/SUMMARY.json",
+      "bytes": 821,
+      "sha256": "17b883af13c07c7ece8cd52ab5d5d4e49819a617e132c0fb8e3478c7b03b4088",
+      "source": "independent-source-check-20261018/SUMMARY.json"
+    },
+    {
+      "path": "teaching/history/independent-source-check-20261018/semantic-review.json",
+      "bytes": 5408,
+      "sha256": "cbf7a2ab6cd96c117c6d677b62e735bab9cc5f217bf9641d6531ef83fbac8fff",
+      "source": "independent-source-check-20261018/semantic-review.json"
+    },
+    {
+      "path": "teaching/owner-originals.md",
+      "bytes": 20047,
+      "sha256": "331db2b6f96344e355ba495f6df0a6b881e0a3da50d2cb9b03b7b98006d67742",
+      "source": "owner-lessons原始教學回答與修正"
+    },
+    {
+      "path": "teaching/owner-method.md",
+      "bytes": 17723,
+      "sha256": "b4ef51429d46a1b39d0de7eba618672704032f1e8c9fc59629cdbea589bbb3eb",
+      "source": "Owner教法Decision公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/AGENTS.md",
+      "bytes": 14326,
+      "sha256": "affaeec23e2e30ffaff6275dae45c09485babdc614ae8c9bb6cc6bfc4e56753b",
+      "source": "Obsidian專案文件公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/PRD.md",
+      "bytes": 23770,
+      "sha256": "229ddd9b3ed6e5e860c1b38906648db4443d5b8a7734ba23fe1d4cf5502dd2ad",
+      "source": "Obsidian專案文件公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/TDD.md",
+      "bytes": 26738,
+      "sha256": "c6e621e24cefbbd019e5b9034a87da91465f5bb62375a52588a522464d42e2a2",
+      "source": "Obsidian專案文件公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/ROADMAP.md",
+      "bytes": 45290,
+      "sha256": "357882d3047fac853a26819eeb769e25d42ec567c0a3d348ed0f7b1e561fe9d2",
+      "source": "Obsidian專案文件公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/Project State.md",
+      "bytes": 100974,
+      "sha256": "20392e6104f71d3da72b7fe1f4b84f27a0af645a11eca5a9b435ade04e212122",
+      "source": "Obsidian專案文件公開鏡像"
+    },
+    {
+      "path": "teaching/project-notes/五階段完成規劃.md",
+      "bytes": 24533,
+      "sha256": "8b1d0019c6a4cc33cfbc3989fccc43d021f127480f70e0da72cb3b40d69b711f",
+      "source": "Obsidian五階段規劃公開鏡像"
+    },
+    {
+      "path": "teaching/README.md",
+      "bytes": 4606,
+      "sha256": "6ff826ddb0f06cb6832177bb776772b7b543791f24b936e9916b631771b3a3dd",
+      "source": "本次整理"
+    }
+  ]
+}

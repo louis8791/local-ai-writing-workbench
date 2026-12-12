@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETED_ASSESSED",
+  "training_steps": 8,
+  "training_seconds": 36.18512510000437,
+  "generation_calls": 12,
+  "conclusion": "錯稿對照方法在本輪改善了應保留摘要的判斷，通知保留亦維持；但已教新人修稿漏掉底模原已做到的具體行為肯定，新修稿又新增離開日期，尚未穩定學會Owner教法，本輪候選不採用。",
+  "comparison": "修稿：K必要作用較底模退步，H1雖刪不實進度/保證，仍角色診斷不準並新增明天離開。自主初稿：H2肯定確認與日期修正保留，卻新增這不是你的錯的無根據責任判斷；H3正文安排大致保留，但兩模型判斷都擅稱助教已待命。原稿保留：R1由底模誤判省略為錯誤、擅自補教背景，改為候選逐字保留，是本題改善；R2兩邊都判斷可保留並逐字保留。修稿/初稿/keep不可互相代替通過。",
+  "next": "本輪8步/12生成收口，不續訓或替換正式模型。停止以增加同類教材/重抽追求通過；後續優先用既有核准例子作提示參照的零訓練對照，先確認能否保住底模已有作用並減少狀態/角色誤判，再決定是否改訓練方法。該後續尚未執行，需另凍結單一介入、未參訓題與有限預算；不能把參照輔助成功當權重已內化。",
+  "adapter_sha256": "7fd43b450298f3a3a3a462e0ff05bb45dfc1e471d893b2ff2227d16b38d78469",
+  "formal_model_adopted": false,
+  "protected_files": 85,
+  "protected_unchanged": true,
+  "frozen_unchanged": true,
+  "runner_unchanged": true,
+  "same_tokenized_prompts": true,
+  "same_explicit_eos": true,
+  "fresh_candidate_load": true,
+  "assessment": "same executor review; not independent/Owner model adoption"
+}

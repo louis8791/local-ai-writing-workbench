@@ -1,3 +1,30 @@
+## 2026-12-12 GitHub教材與專案文件公開同步
+
+Owner已授權將完整教學教材、教法與最新專案文件同步至公開repository [louis8791/local-ai-writing-workbench](https://github.com/louis8791/local-ai-writing-workbench)。[教材總入口](teaching/README.md)保存24份完整草案、T7/T8獨立Owner正文、較早教學回答/修正及歷史教材。T7正文核准、T8正文Owner親寫，其餘22題仍待裁決；本批24份0生成/0訓練，歷史失敗不改判。
+
+公開範圍為教材與文件，禁止整包提交private-data；私人正式稿件、工作檯資料庫/備份、憑證、私人任務連結、模型與權重、runtime及快取不納入。既有本機程式WIP未隨本次提交，文件的本機工程狀態不等於GitHub程式或長稿品質已驗收。本次不修改全域入口檔，故不涉及全域鏡像更新。
+
+## 2026-10-27 最新核心：文字去AI化；T7正文核准
+
+Owner明確確認，現在核心是文字去AI化，並可繼續嘗試劇本、新聞稿、影片解說等用途。教學應學會依用途、讀者、上下文、人物關係、語域與每句作用作取捨，使成稿自然、具體、有合理節奏與承接；來源核對、精簡與欄位保留是支援手段，不再把它們當成唯一主目標。
+執行解讀（Agent依既有Owner教法整理，非模型能力結論）：刪無作用的套話、重複解釋與刻板段落；保留有用的正式語氣、必要理由、情緒與溝通功能。口語、短句、問候或語助詞依用途決定，不作固定替換模板。真實新聞與說明守住歸屬、條件與狀態；劇本按題目明示的創作空間處理，不把心理策略寫成必然效果。
+
+T7上次直接呈現的白話正文已由Owner「T7可以」核准，正文逐字保留；其餘23題仍待內容裁決，Agent附加分析不自動算Owner核准，不重問相同T7正文。接著在聊天逐題呈現T8影片解說，之後新聞稿/劇本可沿既有T23/T24擴展或依Owner改寫；新完整正例仍先裁決。0新載模/生成/訓練，不加舊批次步數，不替換正式模型。
+
+## 教學實驗規則（2026-09-29）
+
+Scope：project-specific。Evidence：Owner 明確同意。這些規則約束執行 Agent，不直接加入 Qwen 的題目。
+
+1. 每輪明列唯一問題、唯一主要改動、通過條件與總呼叫上限；不得用另開批次自行延長同一目標。
+2. 判準須在生成前固定。若判準有誤，另記修正並一致重查相關舊結果；改判不算模型進步。
+3. 分開記錄「稿件修好」「工具保留成功」「模型自主完成」，不得互相代替。
+4. 接續先讀 `TEACHING_CURRENT.md` 的最新狀態與必要證據，不重建整套規劃；新試驗須說明相較既有失敗，究竟改了什麼。
+
+## 2026-09-25 最新有效狀態：Manus 介面與三角色本機整合
+
+正式入口 http://127.0.0.1:4318/ 已使用Manus交付版面、本機持久化資料與三角色CLI：Qwen3.5 4B架構、Qwen2.5 7B改寫、Gemma3 4B獨立核對。目前均CPU循序執行（此機Vulkan完整提示實測device lost），每步180秒上限；沒有LLM HTTP API或雲端推論。原稿唯讀，架構需人工確認，核對不改正文，採用須理由。舊模型/教材架構過期，Owner否決的架構不沿用。
+
+Manus來源ZIP已校驗，前端型別/建置、6項Node行為測試、真三模型合成整合與瀏覽器完整按鈕流程通過。正式資料部署前後SHA相同。長稿品質及Owner驗收仍未完成，部署不等於教會。詳 repo/MANUS_INTEGRATION_ACCEPTANCE.md（本機repo內直接見同名檔）、MANUS_API_CONTRACT.md；新版來源repo/manus-ui，舊管理功能保留/legacy。下方較早的單模型/未接線狀態僅為歷史。
 # 稿件工作檯工程入口
 ## 目前有效狀態：本機按鈕已接通（2026-09-08）
 
@@ -7,7 +34,7 @@
 
 唯一根目錄 E:\稿件工作檯。repo 放程式，private-data 放本機資料，evidence 放合成驗收資料。不要建立根外專案產物或外部字型/CDN。Owner已要求ChatGPT網頁版無API一鍵改稿，正式連接可行性未確認；按《工作檯改版規劃-2026-09-08.md》執行，不以舊零模型限制否定新需求，也不擅自換成API。
 
-先讀 C:\Users\user\OneDrive\문서\Obsidian Vault\00_Index\Agent Skill Router Index.md，再依本案 Obsidian 的 30_Projects\辯論與AI解說稿分析生成\AGENTS.md 與 Project State.md 執行。Obsidian 為知識權威，本目錄 PRD/TDD/ROADMAP 是本機入口。
+先讀 D:\ObsidianVault\00_Index\Agent Skill Router Index.md，再依本案 Obsidian 的 30_Projects\辯論與AI解說稿分析生成\AGENTS.md 與 Project State.md 執行。此為Owner於2026-10-23指定的新Vault路徑，舊OneDrive路徑停用。權威順序依Owner全域規則，本目錄AGENTS/PRD/TDD/ROADMAP為專案根目錄權威。
 
 原稿唯讀，候選需對應 sourceVersion，人工採用才更新 currentId。不得將 private-data 或含真稿的備份納入版本控制。程式只有 Node 內建模組，不新增相依套件處理已有功能。測試使用合成文字，node --test test.mjs。
 

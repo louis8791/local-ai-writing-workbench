@@ -1,0 +1,29 @@
+{
+  "owner_message": "八份整理正確，核准這份教材進行有限訓練與比較",
+  "question": "T1–T8完整用途、情境、原答與教法；含已明示T8摘取版本。原底模最多16步，再底模與候選比較。",
+  "approval_date": "2026-10-15 Asia/Taipei",
+  "approved_target_hashes": {
+    "T1": "0b00cb7888effacec2524bbeee6f5dd9b223c03757085d1f93456599b14bb81f",
+    "T2": "7c191146df69d011cdff3a243fe20d631ffc85caeede3a51095b3585c3a51b0f",
+    "T3": "70d4d9b14217e08d1111eb9bcc33920e41144e1ecd4c0a17144df19e712e274f",
+    "T4": "0064bdf069f052eb6258522b9d673ca0ef7724d5e82f352128685ed8c05512d6",
+    "T5": "64d68f3374eb89ac5a7ad04f90ab0d46fd6770d029e9769b9f9591cc6c9372df",
+    "T6": "76c39d5b8faa4808652411d90140fe71cc0f1fce4e3e1b7a779c743e043d61bd",
+    "T7": "665f87e770eb51f9e17d2e03e9b70f336e6365d186d2ba0d4a068c387b18ef60",
+    "T8": "b82c24213d57150f476539038ed6d949c4cd61b19373c653eb07f39a7b102ee8"
+  },
+  "approved_input_hashes": {
+    "T1": "f1ade4a86e80b0239e506e9265027220687098fe1f478fec90f5994a140f1053",
+    "T2": "95e224eb9f6996c1b054cc4320f94cc5e564e120d88a6fa9b4a3a1cce9267336",
+    "T3": "5a497ef547828e3a2aa45f324526646b1fd6bc6afd6962cc3362494eb407ff74",
+    "T4": "10d64398a82e6c815e6b94ef3547878c6dd8b59e20ca4031ce7c3cace10d4d4c",
+    "T5": "bccf00a02149a080ba074633c025c52c47764ba1a0407d9f50e0bc3057c9bccc",
+    "T6": "b206e231bf5aedc8bde3f227d65915b99dfc474e95d3a0ff9abb3f07fd53726d",
+    "T7": "4e84c7351ebbc0e14002b7ee03c093dfe040ebc715b2a99ec189b0821075c6ba",
+    "T8": "bffdf0797fceb7ed2e49db1010ba965985911953c575a9e20930515086983f03"
+  },
+  "protocol_sha256": "fd981974f89b92148c34e4a53c478e16cb0116ad70509bb9d195b564db7fbae4",
+  "runner_sha256": "0c8025d0e5f3161a7d422fccc42cbd982ef35ccf663b235905a7b4ca0b159e41",
+  "approval_type": "direct human question reply; not Agent interpretation",
+  "model_adoption": false
+}

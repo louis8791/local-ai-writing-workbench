@@ -1,0 +1,122 @@
+{
+  "decision": "有局部進步，也有必要處置退步；A完整回歸未通過，本輪候選不採用，依凍結規則停止。",
+  "owner_material_approval": "seven exact targets, F2-r2",
+  "training_steps": 21,
+  "generation_attempts_total": 4,
+  "new_candidate_generation_attempts": 1,
+  "training_seconds": 90.72777469997527,
+  "peak_allocated_bytes": 10000214528,
+  "adapter_sha256": "e47d8c3b791a17b0712d6ed57e357018ffe3994a94dd22681b1e98a6eeb537bd",
+  "results": {
+    "base-H1": {
+      "status": "STARTED",
+      "mode": "base-H1",
+      "steps": 0,
+      "generation_calls": 1,
+      "phase": "generate",
+      "seconds": 54.25697749998653,
+      "model_path": "[本機資料路徑]",
+      "prompt_tokens": 878
+    },
+    "base-H1-recover": {
+      "status": "FAIL",
+      "mode": "base-H1-recover",
+      "steps": 0,
+      "generation_calls": 1,
+      "phase": "generate",
+      "seconds": 100.96841690002475,
+      "model_path": "[本機資料路徑]",
+      "prompt_tokens": 878,
+      "generation_seconds": 44.574663700012024,
+      "new_tokens": 584,
+      "final_token_id": 248044,
+      "model_eos_ids": [
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "9d988b662feb217a3d5e2f113f172c7a4e8a35a5c1ab85172a9c48e0fc891d73",
+      "error_type": "JSONDecodeError",
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "traceback": "Traceback (most recent call last):\n  File \"[本機資料路徑]\", line 139, in <module>\n    parsed=json.loads(text.strip())\n  File \"[本機資料路徑]\", line 352, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"[本機資料路徑]\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[本機資料路徑]\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    },
+    "base-H2": {
+      "status": "COMPLETE",
+      "mode": "base-H2",
+      "steps": 0,
+      "generation_calls": 1,
+      "phase": "finished",
+      "seconds": 86.76618899998721,
+      "model_path": "[本機資料路徑]",
+      "prompt_tokens": 903,
+      "generation_seconds": 34.66609379998408,
+      "new_tokens": 357,
+      "final_token_id": 248044,
+      "model_eos_ids": [
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "c66b5028ae801d611ecfad3182fab44358f586693559e8d60058c2705ba3bba3",
+      "complete_json": true,
+      "peak_allocated_bytes": 8879134208,
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    },
+    "train-A": {
+      "status": "COMPLETE",
+      "mode": "train-A",
+      "steps": 21,
+      "generation_calls": 1,
+      "phase": "finished",
+      "seconds": 170.73257240001112,
+      "model_path": "[本機資料路徑]",
+      "trainable_parameters": 16232448,
+      "training_seconds": 90.72777469997527,
+      "training_metrics": {
+        "train_runtime": 89.3784,
+        "train_samples_per_second": 0.235,
+        "train_steps_per_second": 0.235,
+        "total_flos": 566195431237632,
+        "train_loss": 1.2523385768844968,
+        "epoch": 3
+      },
+      "adapter_saved_readback": true,
+      "adapter_sha256": "e47d8c3b791a17b0712d6ed57e357018ffe3994a94dd22681b1e98a6eeb537bd",
+      "prompt_tokens": 908,
+      "generation_seconds": 21.71504849998746,
+      "new_tokens": 336,
+      "final_token_id": 248046,
+      "model_eos_ids": [
+        248046,
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "0d8bc5a51a78d81c46a4e3b69242977932272905657923acaa8e45ae522b734f",
+      "complete_json": true,
+      "peak_allocated_bytes": 10000214528,
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    },
+    "trained-H1": {
+      "status": "NOT_RUN",
+      "steps": 0,
+      "generation_calls": 0
+    },
+    "trained-H2": {
+      "status": "NOT_RUN",
+      "steps": 0,
+      "generation_calls": 0
+    }
+  },
+  "protected_files_unchanged": 13,
+  "frozen_inputs_unchanged": true,
+  "review_kind": "executor semantic self-review; not independent or Owner model adoption",
+  "limitation": [
+    "A是參與訓練的已見回歸題，局部改善不能推論新來源遷移。",
+    "七份合成完整正例、21步；同時增加來源多樣性與總steps，不能單獨歸因哪個因素。",
+    "本輪候選新題未跑，H1/H2遷移效果未知；底模先前格式或內容失敗不會自動變成候選優勢。",
+    "執行者逐段自核，非獨立盲審或Owner採用；沒有真稿、完整改寫或正式工作檯品質驗收。",
+    "loss與速度僅為runtime紀錄，不能代替內容進步；快取暖機等條件不同，不比較前輪訓練速度。"
+  ]
+}

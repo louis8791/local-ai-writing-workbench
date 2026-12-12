@@ -1,3 +1,18 @@
+# 本機AI文字工作檯
+
+## 2026-12-12 GitHub教材與專案文件公開同步
+
+Owner已授權將完整教學教材、教法與最新專案文件同步至公開repository [louis8791/local-ai-writing-workbench](https://github.com/louis8791/local-ai-writing-workbench)。[教材總入口](teaching/README.md)保存24份完整草案、T7/T8獨立Owner正文、較早教學回答/修正及歷史教材。T7正文核准、T8正文Owner親寫，其餘22題仍待裁決；本批24份0生成/0訓練，歷史失敗不改判。
+
+公開範圍為教材與文件，禁止整包提交private-data；私人正式稿件、工作檯資料庫/備份、憑證、私人任務連結、模型與權重、runtime及快取不納入。既有本機程式WIP未隨本次提交，文件的本機工程狀態不等於GitHub程式或長稿品質已驗收。本次不修改全域入口檔，故不涉及全域鏡像更新。
+
+下方為既有本機功能與工程歷史說明；這次同步未包含本機程式WIP。
+
+## 2026-09-25 最新有效狀態：Manus 介面與三角色本機整合
+
+正式入口 http://127.0.0.1:4318/ 已使用Manus交付版面、本機持久化資料與三角色CLI：Qwen3.5 4B架構、Qwen2.5 7B改寫、Gemma3 4B獨立核對。目前均CPU循序執行（此機Vulkan完整提示實測device lost），每步180秒上限；沒有LLM HTTP API或雲端推論。原稿唯讀，架構需人工確認，核對不改正文，採用須理由。舊模型/教材架構過期，Owner否決的架構不沿用。
+
+Manus來源ZIP已校驗，前端型別/建置、6項Node行為測試、真三模型合成整合與瀏覽器完整按鈕流程通過。正式資料部署前後SHA相同。長稿品質及Owner驗收仍未完成，部署不等於教會。詳 repo/MANUS_INTEGRATION_ACCEPTANCE.md（本機repo內直接見同名檔）、MANUS_API_CONTRACT.md；新版來源repo/manus-ui，舊管理功能保留/legacy。下方較早的單模型/未接線狀態僅為歷史。
 # 稿件工作檯
 
 在 Windows 點兩下 E:\稿件工作檯\啟動工作檯.vbs，開啟 http://127.0.0.1:4318 。需要 Node.js 20 以上。
@@ -19,4 +34,4 @@
 
 目前使用本機 Qwen2.5 7B 與 llama.cpp Vulkan，電腦需開著。生成不使用雲端模型 API 或 ChatGPT／Codex 額度。需要專案根目錄內 models 與 runtime；程式庫不包含模型。首版有輸入、輸出與3分鐘上限，詳細流程、備份範圍與驗證見 LOCAL_AI_WORKFLOW.md。長稿品質與專用訓練尚未驗收。
 
-本版仍是本機單人工作檯，沒有公網登入或雲端備份，不能把服務轉發到公網。程式存於私人儲存庫 https://github.com/louis8791/manuscript-workbench ，真稿與備份不放程式庫。
+本版仍是本機單人工作檯，沒有公網登入或雲端備份，不能把服務轉發到公網。程式與公開教材存於 https://github.com/louis8791/local-ai-writing-workbench ，私人真稿、備份及模型不放程式庫。

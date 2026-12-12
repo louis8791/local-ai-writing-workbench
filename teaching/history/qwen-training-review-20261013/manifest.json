@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-13",
+  "scope": "project-specific",
+  "evidence": "verified extraction and structural checks; semantic material self-review; Owner approval pending",
+  "cases": 3,
+  "source_groups": 2,
+  "status": "A-approved; B-C-pending",
+  "model_calls": 0,
+  "training_steps": 0,
+  "owner_approved_targets": 1,
+  "heldout_read": false,
+  "rejected_architecture_included": false,
+  "source_files": {
+    "E:\\稿件工作檯\\repo\\architecture-lesson.md": "b289ff0cddb25dacdbe4a8605b08ed2b9070f05488161c63951258926bf5eda2",
+    "E:\\稿件工作檯\\private-data\\workbench.json": "5dff1e4a4acc14d33205b3143dd065ff3b59117e46de08e591e0ccf565218fad",
+    "E:\\稿件工作檯\\private-data\\ai-jobs.json": "3b034caecafb65e9c70939ad7069e4d6178b90c957a3d886afc3fce69b1b975e",
+    "E:\\稿件工作檯\\private-data\\contract-only-20260929\\candidate-structured-requirement.json": "b5ec94e161b595c4a7472b75289cefedc049f70ac54d1d48cecda934f33f1df9",
+    "E:\\稿件工作檯\\private-data\\teaching-restoration-20260925\\S07.json": "b0ad45470123ecc89cb500a390e8f9dbe49e3aeda393acb8af434520c87fc90c",
+    "E:\\稿件工作檯\\evidence\\architecture-transfer-suite-v2.json": "7a405433889484f289cdf92ef6ba62407c912c865fe046788c583f18fae43952",
+    "E:\\稿件工作檯\\private-data\\teaching-restoration-20260925\\S04.md": "ee3319c2fbf382764d8cd3333d6418d69c0acd10c21388a51e93dd95d6ebd496",
+    "E:\\稿件工作檯\\private-data\\teaching-restoration-20260925\\來源索引.json": "3b51d9d3fc6e3ce59426e57bbd7efe18af6a8c3f44a8ea73f6542e14072cd4d4"
+  },
+  "case_target_sha256": {
+    "A": "b3e5971ceffef9443da9089351f0699681caa7f997ed49e7c3ca906d26b11ce5",
+    "B": "af9f83663b068d4bd5de224f459eabfe495c465808eb70dfca713d637cdf23e8",
+    "C": "ecd377b9ec11fac13d9df543c6b3d5a40ea3d7e88a4dd588f2bd0d0ff382c58b"
+  },
+  "limitation": "All are previously seen synthetic development sources, not new-source acceptance or an exhaustive personal writing curriculum.",
+  "approved_case_ids": [
+    "A"
+  ],
+  "approval_record": "../unsloth-A-20261013/owner-approval.json"
+}

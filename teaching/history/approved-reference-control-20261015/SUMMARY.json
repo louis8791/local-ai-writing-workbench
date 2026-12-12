@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETED_ASSESSED",
+  "generation_calls": 12,
+  "training_steps": 0,
+  "model": "[本機資料路徑]",
+  "lora_loaded": false,
+  "approved_examples": 4,
+  "paired_cases": 6,
+  "same_case_query_and_system": true,
+  "same_decoding": true,
+  "conclusion": "核准範例提示參照有局部幫助：新人題較能移除代查邀請，合適摘要改為原樣保留；但狀態/角色判斷仍有錯，另出現已協助準備與萬無一失等來源外說法，整輪未完整通過。零訓練，不能稱模型權重已學會。",
+  "comparison": "Q1代查邊界與Q5摘要保留有可見改善；Q2正文少了回來確認/隨時告知的額外安排，卻誤判原稿角色；Q3拿掉隨時詢問但加上萬無一失保證；Q4附範例後把已請協助升成已協助準備，是狀態退步；Q6兩組都保留通知語意，只新增B前後空格，嚴格逐字未過。未發現例子人名、費用、PDF、海報資料夾或教室直接混入新題，但這不等於狀態/承諾已正確。",
+  "next": "本輪0訓練/12生成收口，將四核准例子參照保存為有局部效果的研究配方，尚不接入正式工作檯。後續優先驗證一個生成後的來源核對步驟，專看誰做什麼、已請/已開始/已完成與能承諾到哪裡，同時保留原稿應保留及必要溝通作用；需另凍結有限對照。這項後續未執行，不以追加微調或本輪重抽代替，也不把輔助成功說成權重學會。",
+  "protected_files": 67,
+  "protected_unchanged": true,
+  "frozen_unchanged": true,
+  "formal_adoption": false,
+  "evidence_limit": "prompt-assisted output only, no trained-weight learning; same-executor semantic review"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETED_ASSESSED",
+  "training_steps": 8,
+  "training_seconds": 33.684112200004165,
+  "generation_calls": 12,
+  "conclusion": "有局部改善，但尚未學會穩定套用Owner教法，本輪候選不採用：無範圍邀請和立刻協助部分修掉，卻漏掉肯定這次主動確認的作用；新情境仍將已請協助寫成正在執行。",
+  "comparison": "兩個教材回歸：K1仍未完整保住Owner指定作用，K2修掉立刻協助但加入多餘且因果不清的影片說明。兩個新情境：H1移除隨時詢問卻新增下次由我複核的承諾，邊界仍不穩；H2保留待確認時間，但安排/執行狀態錯誤未修，判斷另出現角色混淆。摘要R1與通知R2的必要資訊未見新丟失，精簡與判斷精度仍有保留意見。不能宣稱全面無退步。",
+  "next": "本輪8步/12生成已收口，保留候選作研究、不替換正式模型，不對兩份材料再加步。後續教材若調整，應以本輪真實錯例做具體對照：肯定已做行為與開放代查的差別、已請/正在/完成的狀態、誰要離開及誰接手，以及何時可省略已知背景；先統一輸入要求與完整Target，再交Owner裁決新版本，另凍結有限比較，不能當本輪自動續跑。",
+  "adapter_sha256": "2e4aebbc4039fe045f7b58c9bbc9150246a8d6bdf9b4075c9fb961b6e3d57755",
+  "formal_model_adopted": false,
+  "protected_files": 114,
+  "protected_unchanged": true,
+  "frozen_unchanged": true,
+  "same_tokenized_prompts": true,
+  "fresh_candidate_load": true,
+  "assessment": "same executor semantic review; not independent or Owner model acceptance"
+}

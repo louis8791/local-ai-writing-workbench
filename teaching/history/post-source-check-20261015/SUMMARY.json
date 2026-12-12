@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETED_ASSESSED",
+  "completed_date": "2026-10-18",
+  "execution_file": "execution-recovery.json",
+  "initialization_recovery": true,
+  "generation_calls": 6,
+  "training_steps": 0,
+  "new_first_drafts": 0,
+  "lora_loaded": false,
+  "unchanged_final_bodies": 6,
+  "Q3_known_guarantee_still_present": true,
+  "Q4_known_state_error_still_present": true,
+  "conclusion": "生成後來源核對未通過把關驗證：六份定稿均與核對前正文相同，正確作用有保住，但萬無一失及已協助準備兩個既有關鍵錯誤被明確誤判為符合並保留；不能把模型自稱核對通過當作可靠依據。",
+  "comparison": "Q1肯定主動確認/安撫/自查及Q5合適摘要原稿保留均維持，未見定稿新添內容。Q2新核對能列對本人去倉庫，卻大半重述最初錯稿已修掉的問題，未明確辨出既有判斷對角色的誤讀，定稿不變。Q3核對說未保證以後不錯，正文仍有確保萬無一失；Q4核對把已協助準備說成準確反映已請協助，正文原樣保留。Q6語意維持，但B前後空格與原始稿不同，核對仍誤報逐字保留。兩項主要語意漏判與空格規格問題分開，不把空格當來源地點錯誤。",
+  "next": "本輪6生成/0訓練收口，不把此同模型自核接為自動通過閘門，也不因模型說符合就採用。若繼續驗證，應對這兩個明確漏判採獨立核對方式或外部可查的事實/狀態比對，並保留正確稿作退步控制；不是再要求同模型多查一次。該後續未執行，須另凍結有限比較；正式模型和工作檯未替換。",
+  "protected_files": 59,
+  "protected_unchanged": true,
+  "frozen_unchanged": true,
+  "baseline_answers_unchanged": true,
+  "formal_adoption": false,
+  "evidence_limit": "one source-check pass on previously seen drafts; same model, same executor review, no independent blind test or weight learning"
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-14",
+  "owner_message": "核准 A、D1、D2、E1、E2、F1、F2 新版。現在從原底模開始訓練，最多 21 步，再按凍結順序跟底模及前輪 A 比較，確認條件、行動、角色有沒有保住，其他必要資訊有沒有退步。",
+  "approved_target_hashes": {
+    "A": "71e52f7e4a5b25b92c4997f305b8c4a30ca559ac86a851f12b907ceecdbc03a7",
+    "D1": "def0d5d534c51b9bf7a54af94aa1e3560cfec11822ddf49153abc42f504e66f4",
+    "D2": "6769ddc4ed977de6e4e59893a0ee0baeda38006118da080cddd9f10ea1f2ef93",
+    "E1": "872de1bff70467e004da6b1ee8c2fce7c2abf50257274753a0c71f91db9f104c",
+    "E2": "fc98a639ed5c4fb9f76a644c98ed8769a3d09869cf757d139dd945b29d59d3eb",
+    "F1": "5a8c21cded5118eb1247a395b9e4491333692857184f4c158278ec11d389026e",
+    "F2": "1b2ab70d3f9c371ba281e2b7cf88659ddd667987245e10c1c410f58c81e7fcf1"
+  },
+  "approved_input_hashes": {
+    "A": "53a33985cecf67fc78acecef52b401ca7beb0a756d9f2070e6527025aa63c9f4",
+    "D1": "8a479bf5f949febdeb51620311ba5f81add77b42c359d4672c775e648778e085",
+    "D2": "1fce417a85ed72434c611988a0615d67dadf359afda7a58c571ea1876356d4df",
+    "E1": "fee9956677f904173359050ce0177f1d74fec61d6055835a87c39d9c6f0c4e51",
+    "E2": "756ac8616f808ffd1b6af5616f6c7a8776a44f8bfde3fd9f86695610697f20ab",
+    "F1": "c20053b3beb210527d011efde3362a7227fcfa3d10d948da05eeb79d756dec75",
+    "F2": "308175747ea285a340e01fcab5ea44abca6049fcfa0b541ef4695f896cf912d1"
+  },
+  "approved_ids": [
+    "A",
+    "D1",
+    "D2",
+    "E1",
+    "E2",
+    "F1",
+    "F2"
+  ],
+  "material_revision": "CAR-full-target-v1",
+  "hash_algorithm": "canonical_sorted_json_utf8",
+  "maximum_training_steps": 21,
+  "model_adoption": false
+}

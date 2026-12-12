@@ -1,0 +1,26 @@
+{
+  "status": "SEVEN_FULL_TARGETS_PENDING_OWNER_APPROVAL; THREE_NEW_CONTRACT_BASELINES_COMPLETE",
+  "training_steps": 0,
+  "generation_calls": 3,
+  "target_hashes": {
+    "A": "339e45f00a803cd1e48008b594426fbeb480cbec0969c61bcd00a0a04f459ae7",
+    "D1": "86c93f5417e871b20a77252a9d67630ad41961a5dfc333af6616ce6afbab7354",
+    "D2": "06da7029fd02c1f9f7e5f170a5693a967fa6bdf1323d483bee543b1441126088",
+    "E1": "d21f1e3f278c7e559ce0a2d6cc4f60f8a55914b4948f7e1f39d046924d990301",
+    "E2": "992b5598c7515979eb835d27d296f7e4b8be9508a0c77530ceed7bccd1cdd419",
+    "F1": "9080912437d62b79d72b5779624b322ed92ead202a491c4bbc54f3c507594b4c",
+    "F2": "54a5af6654b09cd312df97d0f79c29ac98705ce5e9ff35a9b975dfc2fcabfc29"
+  },
+  "input_hashes": {
+    "A": "252525c391e0cfdc482315dd19a0bf834766d2181ed5a0b024861196b58cfdff",
+    "D1": "1af35d8f68ab343ae4e330ed3703cbabb9ee66ba6e20436393eccb3b40cb4fce",
+    "D2": "ca48273891018ed73ab7e7ff62077c768861761111f877e33aa948da7bb10cc1",
+    "E1": "c75c43bb29eddbc1f81fd8c79ebe73b220796bc3ababd067346863a423401344",
+    "E2": "241e9badb2cdb368fa07c2b0880bf1354cab1ea4e18f25c8c48bf983e948b166",
+    "F1": "fe357c4214948458d726c4c36c3a7e5eccaad798e2660e8823e98c9d2a6935e4",
+    "F2": "82b0b4c1cb50ffb7867f8022d8ec5f07776d607312d9aa8bd88388c58bdcbfdc"
+  },
+  "max_tokens": 1625,
+  "model_adoption": false,
+  "current_summary": "PREPARATION.json"
+}

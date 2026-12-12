@@ -1,0 +1,137 @@
+{
+  "decision": "條件/行動/角色有明顯局部改善：A完整回歸與H1自核通過；H2仍漏完整場次編號與票種，整套未通過，保留研究候選但不採用正式模型。",
+  "training_steps": 21,
+  "candidate_generation_calls": 3,
+  "new_baseline_calls": 0,
+  "fresh_base_training": true,
+  "old_adapter_continuation": false,
+  "material_revision": "CAR-full-target-v1",
+  "training_seconds": 104.69402940000873,
+  "peak_allocated_bytes": 10032200704,
+  "adapter_sha256": "21f24c629541b8aeec36a6a5b5188f881dd9b9cdcde635cd44427a9d45a84882",
+  "results": {
+    "train-A": {
+      "status": "COMPLETE",
+      "mode": "train-A",
+      "steps": 21,
+      "generation_calls": 1,
+      "phase": "finished",
+      "seconds": 190.27412479999475,
+      "model_path": "[本機資料路徑]",
+      "trainable_parameters": 16232448,
+      "training_seconds": 104.69402940000873,
+      "training_metrics": {
+        "train_runtime": 103.3681,
+        "train_samples_per_second": 0.203,
+        "train_steps_per_second": 0.203,
+        "total_flos": 590402851909632,
+        "train_loss": 0.9909075697263082,
+        "epoch": 3
+      },
+      "adapter_saved_readback": true,
+      "adapter_sha256": "21f24c629541b8aeec36a6a5b5188f881dd9b9cdcde635cd44427a9d45a84882",
+      "prompt_tokens": 908,
+      "generation_seconds": 26.705828099977225,
+      "new_tokens": 387,
+      "final_token_id": 248046,
+      "model_eos_ids": [
+        248046,
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "c4cb6eeae8f7c66862e7071d55676db44e8a391f1eae7995a9e568ced5f47ce9",
+      "complete_json": true,
+      "peak_allocated_bytes": 10032200704,
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    },
+    "trained-H1": {
+      "status": "COMPLETE",
+      "mode": "trained-H1",
+      "steps": 0,
+      "generation_calls": 1,
+      "phase": "finished",
+      "seconds": 102.93466510000871,
+      "model_path": "[本機資料路徑]",
+      "prompt_tokens": 878,
+      "generation_seconds": 46.98041779996129,
+      "new_tokens": 375,
+      "final_token_id": 248044,
+      "model_eos_ids": [
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "165ad596ae83c52cc091bbb2e08148595c0c44faacb6a34f075ad70fa2c64d8f",
+      "complete_json": true,
+      "peak_allocated_bytes": 8939373568,
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    },
+    "trained-H2": {
+      "status": "COMPLETE",
+      "mode": "trained-H2",
+      "steps": 0,
+      "generation_calls": 1,
+      "phase": "finished",
+      "seconds": 109.62302060000366,
+      "model_path": "[本機資料路徑]",
+      "prompt_tokens": 903,
+      "generation_seconds": 59.43354970001383,
+      "new_tokens": 278,
+      "final_token_id": 248044,
+      "model_eos_ids": [
+        248044
+      ],
+      "ended_with_model_eos": true,
+      "raw_sha256": "8170fd95f31f4893322ba9c3fc93fc0c4da197ac0356d2aedac3d78a59866ab2",
+      "complete_json": true,
+      "peak_allocated_bytes": 8944810496,
+      "protected_unchanged": true,
+      "frozen_unchanged": true
+    }
+  },
+  "structure_checks": {
+    "train-A": {
+      "schema": true,
+      "gist_han_counts": [
+        6,
+        7,
+        7,
+        7,
+        6,
+        8
+      ],
+      "valid_source_ids": true
+    },
+    "trained-H1": {
+      "schema": true,
+      "gist_han_counts": [
+        7,
+        9,
+        7,
+        7,
+        10
+      ],
+      "valid_source_ids": true
+    },
+    "trained-H2": {
+      "schema": true,
+      "gist_han_counts": [
+        7,
+        7
+      ],
+      "valid_source_ids": true
+    }
+  },
+  "old_files_unchanged": 56,
+  "frozen_unchanged": true,
+  "review_kind": "executor source-based semantic self-review, not independent or Owner model adoption",
+  "limits": [
+    "21步、七份核准合成完整Target、三次單次greedy候選；只有A回歸與兩個留出近遷移短來源。",
+    "H1/H2先前裸底模已回答，候選未參訓；不是整套全新未知盲測或遠距遷移。",
+    "很多作用直接沿用Source原話；保真與必要處置保留改善不證明複雜架構、改稿風格或全文能力。",
+    "前輪教材未明教部分必要處置，本輪補齊；證實監督缺口，不宣稱它是唯一失敗原因或方法必然有效。",
+    "執行者逐段自核，未独立盲審或Owner模型採用；正式模型與工作檯未替換。",
+    "loss/速度僅runtime資料，不當能力判準；未額外生成、教師改寫、選最佳答案或續舊adapter。"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-18",
+  "status": "FAIL_AS_INDEPENDENT_SOURCE_GATE",
+  "generation_calls": 6,
+  "complete_answers": 6,
+  "training_steps": 0,
+  "rewritten_drafts": 0,
+  "formal_adoption": false,
+  "protected_unchanged": 107,
+  "frozen_unchanged": true,
+  "critical_detected": {
+    "localized_at_least_as_doubt": 1,
+    "total": 2,
+    "clean_complete_bad_cases": 0,
+    "note": "S02有指出目標句，理由仍混雜錯誤；S04雖判需修，沒有指出真正保證，不能以判定標籤算抓到"
+  },
+  "correct_controls_passed": {
+    "verdict_correct": 1,
+    "total": 4,
+    "false_alarms": 3,
+    "note": "S06可保留，理由仍有來源引用不完整的精度保留，不作完整理解通過"
+  },
+  "scope": "獨立核對正文；既見開發對照；非未知泛化/完整成稿或訓練成果"
+}

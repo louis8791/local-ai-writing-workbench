@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-27",
+  "body_approved": [
+    "T7",
+    "T8"
+  ],
+  "content_pending": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24"
+  ],
+  "full_agent_targets_auto_approved": false,
+  "receipt": "owner-decisions\\T7-body-20261027.json",
+  "display_rule": "後續每題標明來源為Agent草案、Owner正例或本機Qwen實際輸出；本機輸出要連實際執行紀錄，不把聊天理解當模型學會",
+  "next": "先清楚交代實操/教材狀態，不自動開始T9",
+  "model_calls": 0,
+  "training_steps": 0,
+  "receipts": [
+    "owner-decisions/T7-body-20261027.json",
+    "owner-decisions/T8-body-20261027.json"
+  ]
+}

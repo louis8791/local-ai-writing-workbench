@@ -1,0 +1,15 @@
+{
+  "owner_message": "對，這兩份修正版核准，直接進行下一步。從原底模做有限訓練，再跟底模比較，確認有沒有學會我的教法、其他地方有沒有退步，不要對舊批次追加步數。",
+  "approved_version": "function-first owner-revision-v2",
+  "approved_target_hashes": {
+    "N1": "56d33e5395a4980290e4541ed917c1e81a4a10775ca3a4ac395034a79ed4df17",
+    "N2": "a52cf9cad2ce30cc559c0b67f87b428e79533a94577393b37083658e5ca39561"
+  },
+  "approved_input_hashes": {
+    "N1": "7f7ecf2ee2cf8c7fae773e701cd9e7229b653191087c708eadc52d87d5b4de3c",
+    "N2": "e96c84ce404608bfda713f9e6352714de800b86d407cb7d84f43f20880bbc840"
+  },
+  "source_material_sha256": "b0d0db052a4cd91b7e5a70fd31440366fb64b3bac9276fcc9f2a4d78a61dd53f",
+  "scope": "Owner核准兩修正版內容及有限新訓練；本次Agent凍結8步/12生成執行設定，不假稱Owner逐項指定超參數。",
+  "normalization": "沿用已告知Owner的送出錢→送出前；無新潤稿"
+}

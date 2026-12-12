@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-27",
+  "owner_message": "可以啊 但你還記得我們源頭的目標嗎 其實核心已經變成把文字去AI化了\n然後接下來你可以嘗試:劇本、新聞稿、影片解說等各種用途了\nT7可以",
+  "item": "T7",
+  "decision": "APPROVED_DISPLAYED_BODY",
+  "approved_body": "每次可以借十四天。到期前可以申請續借一次，不過如果已經有人預約這本書，就不能續借。",
+  "approved_body_sha256": "026519658b9965ec7a9526ae426b129e5096f3fc3f37d0f796f28e3371d082e5",
+  "presented_scope": "前次聊天直接呈現的借閱來源/用途/新增限制與白話正文，核准T7；不擴為T8或整批內容核准",
+  "target_file_sha256": "15ef10a4eeb3dc4c87ee72dc48db6fb2d6d29ba88a3b2ad26bd38b97fa854005",
+  "original_full_target_sha256": "c6527543ba8039ff0801242ea72e2a6260611003a1503c33f73afd15e0c29535",
+  "agent_analysis_scope": "未在上次聊天呈現的核對依據/判斷不自動繼承Owner核准。可直接沿用已核准正文，不為T7重問相同內容；未核准分析不得冒名Owner正例或自動進loss。",
+  "other_items": "T1–T6、T8–T24未核准",
+  "model_calls": 0,
+  "training_steps": 0
+}

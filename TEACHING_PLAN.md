@@ -74,3 +74,6 @@ Scope: project-specific。Evidence: planning decision based on verified developm
 - 不承諾完成日期或一定教會當前模型；每階段通過才進入下一階段，失效則按上述分支更換路線，保持驗收標準。
 
 依據：`full-development-architecture-assessment-1.md`、`architecture-acceptance-20260914.md`及對應私有實跑證據。此規劃補充既有驗收，不撤回原始資料或失敗結果。
+
+## 2026-09-16 持續教學補充
+後續執行併讀 [TEACHING_PLAN_V2.md](TEACHING_PLAN_V2.md)：保留本文件六階段與門檻，新增明確教材治理、自主練習候選隔離、升版及每輪成本界線；不是新增階段。

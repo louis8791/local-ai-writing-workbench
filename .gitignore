@@ -1,3 +1,23 @@
 node_modules/
 *.log
 .env*
+
+# 私人稿件、憑證與模型只留本機；公開教材由明列來源匯出到 teaching/。
+/private-data/
+/models/
+/runtime/
+/evidence/
+*.safetensors
+*.gguf
+*.ggml
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.p12
+*.pfx
+*.pem
+*.key
+*.bak
+credentials*.json
+secrets*.json

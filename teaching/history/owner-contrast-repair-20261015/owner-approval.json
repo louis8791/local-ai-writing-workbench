@@ -1,0 +1,19 @@
+{
+  "owner_message": "四份正確，核准並接續有限訓練比較",
+  "question_scope": "四份完整對照教材；從原底模另做最多8步、最多12份底模/候選對照，不續舊批次。",
+  "approved_version_sha256": "3d7b8493c6bed15a9bf49a4a7de21d80aba4ad301ca529c619f2b0d2376cce51",
+  "approved_target_hashes": {
+    "C1": "cacac0c2f5ee6d41126e07b6dedd39935fcb70bc165b6b02d6c327690fd88567",
+    "C2": "f5dbf7f6d2f00c6fb0320dc35b2999068e5a0bdf4e9e97c79f15399be902ea90",
+    "C3": "40d95120d80068bf06bcc0f4d58cf55f33d553a9cffb419e43b0ed5e4cf6b440",
+    "C4": "667606fc78c80c9c550b110c45f16a652399b80ff2c9595400b54bf1fe46203d"
+  },
+  "approved_input_hashes": {
+    "C1": "3577d8488bcda63f9c2c6c2a502567c473daf9a6b345a77e8bca7c0c68b21e1a",
+    "C2": "f86409bed2050c8b99c8ad628521c204d325488b38e198f182c34527b75b14bd",
+    "C3": "d276406f19e72b793a4aa915f10b851264f2883add3756a4667dc76b7c471471",
+    "C4": "0c5e89f54810bc6bba8c8352f40e2bd3106e0c8e7e8128a9ebdc85fa7088c563"
+  },
+  "runner_sha256": "270dd83cc19b9f738060d274f6136376f214f1c1e6723b28272e3d9c90fdc1ec",
+  "protocol_sha256": "f6514f5563027f61c9e846f0927b9f36a0fdac0ff9d8159d14d96a1ca80a0fdd"
+}
