@@ -1,0 +1,4 @@
+qdrant-client==1.16.2
+onnxruntime==1.23.2
+tokenizers==0.22.1
+numpy==2.3.5

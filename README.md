@@ -1,5 +1,10 @@
 # 本機AI文字工作檯
 
+## 離線教學工具
+
+[保存、還原、中文檢索與單次本機生成](LESSON_STORE.md) 提供獨立命令列、合成測試及環境重建說明。這組工具不改動網站或模型權重。私人資料與模型需在本機另備。
+
+
 ## 2026-12-12 GitHub教材與專案文件公開同步
 
 Owner已授權將完整教學教材、教法與最新專案文件同步至公開repository [louis8791/local-ai-writing-workbench](https://github.com/louis8791/local-ai-writing-workbench)。[教材總入口](teaching/README.md)保存24份完整草案、T7/T8獨立Owner正文、較早教學回答/修正及歷史教材。T7正文核准、T8正文Owner親寫，其餘22題仍待裁決；本批24份0生成/0訓練，歷史失敗不改判。

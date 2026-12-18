@@ -1,0 +1,13 @@
+{
+ "name":"BAAI/bge-small-zh-v1.5",
+ "origin":"https://huggingface.co/BAAI/bge-small-zh-v1.5",
+ "license":"MIT",
+ "source":"https://huggingface.co/Qdrant/bge-small-zh-v1.5",
+ "revision":"46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59",
+ "download":"GET {source}/resolve/{revision}/{filename}",
+ "path":"models/bge-small-zh-v1.5",
+ "purpose":"本專案中文教學檢索，僅本機 CPU。模型不進版本庫或交付包。",
+ "validation":"校驗兩個檔案後，以 CLS 正規化產生 512 維向量，離線重開查詢並檢查撤回。",
+ "model_optimized.onnx":"sha256:1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+ "tokenizer.json":"git-blob-sha1:cdb3043fc938fc918c06e66cf704c2ba58f88747"
+}
